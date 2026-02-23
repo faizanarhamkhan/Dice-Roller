@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dice Image Roller</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #3f4142, #3399ff);
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        img {
+            width: 120px;
+            margin: 20px 0;
+            transition: transform 0.2s ease;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #0f7bc4;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.4s;
+        }
+
+        button:hover {
+            background: #051353;
+        }
+        @keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(15deg); }
+    50% { transform: rotate(-15deg); }
+    75% { transform: rotate(10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.roll-animation {
+    animation: shake 0.4s ease;
+}
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Dice Roller</h2>
+
+    <img id="dice" src="images/dice1.png" alt="dice">
+
+    <br>
+    <button id="roll">Roll Dice</button>
+</div>
+
+<script>
+    var diceImg = document.getElementById("dice");
+    var rollBtn = document.getElementById("roll");
+
+    rollBtn.addEventListener("click", function() {
+        diceImg.classList.add("roll-animation");
+
+    setTimeout(function() {
+        diceImg.classList.remove("roll-animation");
+    }, 400);
+        var randomNumber = Math.floor(Math.random() * 6) + 1;
+
+        diceImg.src = "images/dice" + randomNumber + ".png";
+
+    });
+</script>
+
+</body>
+</html>
